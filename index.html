@@ -250,13 +250,16 @@ main{position:relative; z-index:4; max-width:1180px; margin:0 auto; padding:20px
 .gate-note{margin-top:10px; font-size:11.5px; color:#a98f74}
 
 /* ---------- 공개(짠!) ---------- */
-#reveal{z-index:60}
+#reveal{z-index:60; background:radial-gradient(760px 520px at 50% 32%, rgba(26,58,102,.72), rgba(4,9,18,.87))}
 .reveal-card{position:relative; width:min(430px,100%); text-align:center; color:var(--ink);
-  padding:58px 26px 28px; border-radius:32px;
+  padding:52px 26px 26px; border-radius:32px;
   background:linear-gradient(180deg,#fffdf8 0%, #fdf0d9 58%, #fbe4bf 100%);
   box-shadow:var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,.8);
   animation:revealIn .6s cubic-bezier(.2,1.3,.3,1) both}
 @keyframes revealIn{from{opacity:0; transform:scale(.82) translateY(20px)}to{opacity:1; transform:none}}
+.reveal-card::before, .reveal-card::after{font-family:var(--cute); color:#f2b83e; position:absolute; opacity:.85; text-shadow:0 1px 0 #fff}
+.reveal-card::before{content:"✦"; left:20px; top:56px; font-size:20px; transform:rotate(-12deg)}
+.reveal-card::after{content:"✦"; right:20px; top:62px; font-size:14px; transform:rotate(14deg)}
 .reveal-top{position:absolute; left:0; right:0; top:0; height:16px; border-radius:32px 32px 0 0;
   background:repeating-linear-gradient(115deg, var(--red) 0 18px, #fff 18px 36px)}
 .reveal-burst{position:absolute; top:-30px; left:50%; transform:translateX(-50%) rotate(-9deg);
@@ -264,7 +267,7 @@ main{position:relative; z-index:4; max-width:1180px; margin:0 auto; padding:20px
   background:linear-gradient(180deg,#ff7a6b,var(--red-d)); border:3px solid #fff;
   box-shadow:0 10px 22px -8px rgba(169,33,28,.8); animation:burstPop .7s cubic-bezier(.2,1.8,.4,1) .12s both}
 @keyframes burstPop{from{transform:translateX(-50%) rotate(-9deg) scale(.3); opacity:0}to{transform:translateX(-50%) rotate(-9deg) scale(1); opacity:1}}
-.reveal-kicker{font-size:13px; color:#9a7b5c; letter-spacing:.02em; margin-bottom:2px}
+.reveal-kicker{font-size:13.5px; color:#9a7b5c; letter-spacing:.02em; margin-bottom:2px}
 .reveal-label{font-size:13.5px; color:var(--red-d); font-family:var(--cute); margin-bottom:2px}
 .reveal-name{font-family:var(--cute); font-size:clamp(48px,15vw,76px); line-height:1.06; margin:2px 0 6px;
   background:linear-gradient(180deg,#e8534c 0%, #c0271f 62%, #90140f 100%);
