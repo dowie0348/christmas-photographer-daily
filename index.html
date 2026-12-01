@@ -138,15 +138,15 @@ main{position:relative; z-index:4; max-width:1180px; margin:0 auto; padding:20px
 .card:focus-visible{outline:3px solid var(--gold); outline-offset:4px; border-radius:16px}
 
 /* 상자 */
-.box{position:absolute; inset:6% 4% 4% 4%; perspective:760px}
-.lid{position:absolute; left:-4%; right:-4%; top:20%; height:17%; border-radius:6px 6px 3px 3px;
+.box{position:absolute; inset:4% 4% 3% 4%; perspective:760px}
+.lid{position:absolute; left:-4%; right:-4%; top:17%; height:18%; border-radius:6px 6px 3px 3px;
   background:linear-gradient(178deg, var(--a) 0%, var(--a) 45%, var(--b) 100%);
   background:linear-gradient(178deg, color-mix(in srgb, var(--a) 78%, #fff) 0%, var(--a) 45%, var(--b) 100%);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 8px 14px -6px rgba(0,0,0,.6);
   transform-origin:50% 100%; z-index:4; transition:transform .55s cubic-bezier(.34,1.4,.5,1), box-shadow .5s}
 .lid::after{content:""; position:absolute; left:50%; top:0; bottom:0; width:16%; transform:translateX(-50%);
   background:linear-gradient(180deg, var(--r), var(--r)); background:linear-gradient(180deg, color-mix(in srgb, var(--r) 80%, #fff), var(--r)); opacity:.95}
-.base{position:absolute; left:0; right:0; top:37%; bottom:0; border-radius:4px 4px 8px 8px; overflow:hidden;
+.base{position:absolute; left:0; right:0; top:34%; bottom:0; border-radius:4px 4px 8px 8px; overflow:hidden; z-index:2;
   background:linear-gradient(180deg, var(--a) 0%, var(--b) 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -14px 22px -12px rgba(0,0,0,.6), 0 16px 26px -14px rgba(0,0,0,.85)}
 .base::after{content:""; position:absolute; left:50%; top:0; bottom:0; width:16%; transform:translateX(-50%);
@@ -169,14 +169,17 @@ main{position:relative; z-index:4; max-width:1180px; margin:0 auto; padding:20px
   background:radial-gradient(circle at 36% 28%, #fffdf6, #ffe9bd 70%, #f3d49a 100%);
   border:2px solid rgba(255,255,255,.85); box-shadow:0 6px 14px -4px rgba(0,0,0,.55), inset 0 -2px 4px rgba(160,110,40,.25);
   line-height:1}
-.frost{position:absolute; inset:0; z-index:1; border-radius:6px;
-  background:linear-gradient(160deg, rgba(214,235,255,.32) 0%, rgba(180,210,240,.14) 40%, rgba(255,255,255,.04) 70%);
-  mix-blend-mode:screen; opacity:.45}
+.frost{position:absolute; left:-4%; right:-4%; top:16%; bottom:-1%; z-index:1; border-radius:8px;
+  background:linear-gradient(160deg, rgba(214,235,255,.34) 0%, rgba(180,210,240,.16) 40%, rgba(255,255,255,.05) 70%);
+  mix-blend-mode:screen; opacity:.45; pointer-events:none}
 .card.is-locked .base,.card.is-locked .lid{filter:saturate(.82) brightness(.94)}
 .card.is-locked:hover .card-inner{transform:translateY(-2px)}
 
 /* 열린 상자 */
-.card.is-open .lid{transform:rotateX(-76deg); box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.card.is-open .lid{transform:translateY(-13%) rotate(-3.5deg); box-shadow:0 6px 12px -6px rgba(0,0,0,.5)}
+.card.is-open .box::before{content:""; position:absolute; left:-1%; right:-1%; top:15%; bottom:0; z-index:1; border-radius:10px;
+  background:linear-gradient(180deg,#3a2418 0%, #1b100a 70%, #120a06 100%);
+  box-shadow:inset 0 10px 20px -6px rgba(0,0,0,.95)}
 .card.is-open .base{box-shadow:inset 0 12px 24px -6px rgba(255,214,130,.75), inset 0 1px 0 rgba(255,255,255,.35), 0 16px 26px -14px rgba(0,0,0,.85)}
 .card.is-open .glow{position:absolute; left:50%; top:30%; width:90%; height:60%; transform:translate(-50%,0); z-index:0;
   background:radial-gradient(60% 70% at 50% 0%, rgba(255,225,150,.85), rgba(255,214,130,0) 70%); filter:blur(6px)}
