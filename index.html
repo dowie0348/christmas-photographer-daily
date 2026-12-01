@@ -219,6 +219,8 @@ main{position:relative; z-index:4; max-width:1180px; margin:0 auto; padding:20px
   backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); overflow:auto;
   animation:fadeIn .3s ease both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#adminLogin{z-index:88}
+#confirm{z-index:96}
 
 /* ---------- 학급 암호 ---------- */
 .gate-card{width:min(400px,100%); text-align:center; position:relative;
@@ -291,7 +293,7 @@ main{position:relative; z-index:4; max-width:1180px; margin:0 auto; padding:20px
 .btn.sm{font-size:13px; padding:8px 13px; border-radius:11px}
 
 /* ---------- 토스트 ---------- */
-#toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); z-index:80;
+#toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); z-index:99;
   background:rgba(255,250,241,.97); color:var(--ink); font-family:var(--cute); font-size:15px;
   padding:12px 20px; border-radius:16px; box-shadow:0 16px 34px -14px rgba(0,0,0,.7); border:2px solid #f0d7ab;
   opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; max-width:min(92vw,420px); text-align:center}
