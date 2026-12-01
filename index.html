@@ -593,6 +593,14 @@ legend{font-family:var(--cute); font-size:16px; color:var(--red-d); padding:0; m
 (function () {
 'use strict';
 
+window.addEventListener('error', function (ev) {
+  window.__AC_ERR = ((ev && ev.message) || 'error') + ' @' + (ev && ev.lineno) + ':' + (ev && ev.colno);
+});
+window.addEventListener('unhandledrejection', function (ev) {
+  var r = ev && ev.reason;
+  window.__AC_ERR = 'rejection: ' + ((r && (r.stack || r.message)) || r);
+});
+
 /* ---------- 0. 도우미 ---------- */
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -1787,13 +1795,14 @@ window.AC = {
   normalize: normalize
 };
 
-document.addEventListener('DOMContentLoaded', boot);
-if (document.readyState === 'interactive' || document.readyState === 'complete') boot();
-
-window.addEventListener('error', function (ev) {
-  window.__AC_ERR = ((ev && ev.message) || 'error') + ' @' + (ev && ev.lineno) + ':' + (ev && ev.colno);
-  console.error('[AC]', ev && ev.error);
-});
+function bootFail(e) {
+  window.__AC_ERR = 'boot: ' + ((e && (e.stack || e.message)) || e);
+  console.error('[AC boot]', e);
+}
+document.addEventListener('DOMContentLoaded', function () { boot().catch(bootFail); });
+if (document.readyState === 'interactive' || document.readyState === 'complete') {
+  setTimeout(function () { boot().catch(bootFail); }, 0);
+}
 
 })();
 </script>
