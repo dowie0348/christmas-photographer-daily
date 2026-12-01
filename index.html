@@ -1741,7 +1741,7 @@ function wireSetup() {
     try { localStorage.removeItem(openedKey()); } catch (e) {}
     $('#setup').hidden = true;
     CFG = null;
-    history.replaceState(null, '', location.pathname);
+    try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {}
     D = D_fromConfig(defaultConfig());
     D.startDate = todayKST(); D.roster = []; D.order = []; D.dates = [];
     fillForm();
