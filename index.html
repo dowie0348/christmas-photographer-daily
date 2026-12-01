@@ -1790,6 +1790,11 @@ window.AC = {
 document.addEventListener('DOMContentLoaded', boot);
 if (document.readyState === 'interactive' || document.readyState === 'complete') boot();
 
+window.addEventListener('error', function (ev) {
+  window.__AC_ERR = ((ev && ev.message) || 'error') + ' @' + (ev && ev.lineno) + ':' + (ev && ev.colno);
+  console.error('[AC]', ev && ev.error);
+});
+
 })();
 </script>
 </body>
