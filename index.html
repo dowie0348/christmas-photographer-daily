@@ -1057,11 +1057,11 @@ function makeCard(d, i, t) {
   btn.style.setProperty('--r', pal.r);
   btn.style.setProperty('--i', String(i));
   btn.style.setProperty('--wobble', (((i * 7) % 5) - 2) * 0.45 + 'deg');
-  if (locked) btn.classList.add('is-locked');
+  if (locked && !opened) btn.classList.add('is-locked');
   if (opened) btn.classList.add('is-open');
   if (isToday) btn.classList.add('is-today');
   if (ADMIN && realFuture) btn.classList.add('is-previewable');
-  btn.setAttribute('aria-label', fmtMD(d) + ' Day ' + (i + 1) + (locked ? ' · 아직 잠김' : ' · 열기'));
+  btn.setAttribute('aria-label', fmtMD(d) + ' Day ' + (i + 1) + (opened ? ' · 열림' : (locked ? ' · 아직 잠김' : ' · 열기')));
 
   var inner = '';
   if (isToday) inner += '<span class="badge-today">오늘!</span>';
@@ -1071,10 +1071,10 @@ function makeCard(d, i, t) {
   inner += '<span class="base"><span class="base-sheen"></span></span>';
   inner += '<span class="lid"></span>';
   inner += '<span class="bow">' + BOX_SVG + '</span>';
-  if (locked) inner += '<span class="frost"></span>';
+  if (locked && !opened) inner += '<span class="frost"></span>';
   inner += '<span class="tag"><span class="day">Day ' + (i + 1) + '</span><span class="d">' + fmtMD(d) + '</span>' +
     (opened && name ? '<span class="name">' + esc(name) + '</span>' : '') + '</span>';
-  if (locked) inner += '<span class="lockmark" aria-hidden="true">🔒</span>';
+  if (locked && !opened) inner += '<span class="lockmark" aria-hidden="true">🔒</span>';
   else if (!opened) inner += '<span class="motif" aria-hidden="true">' + MOTIFS[i % MOTIFS.length] + '</span>';
   inner += '</span>';
   btn.innerHTML = '<span class="card-inner">' + inner + '</span>';
@@ -1168,8 +1168,8 @@ function openDate(i) {
   var d = CFG.dates[i];
   var card = $('.card[data-i="' + i + '"]');
   var wasOpened = OPENED.has(d);
-  OPENED.add(d);
-  saveOpened();
+  var previewOnly = ADMIN && d > realToday();
+  if (!previewOnly) { OPENED.add(d); saveOpened(); }
   markCardOpened(i);
   if (card) {
     var r = card.getBoundingClientRect();
